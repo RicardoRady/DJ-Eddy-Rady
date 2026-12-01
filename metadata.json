@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "DJ Eddy Rady — Official Portfolio",
+  "description": "Official music portfolio, Progressive House & Big Room discography, live tour calendar, promoter booking portal, photography gallery, member-only fan forum, and merchandise shop for DJ Eddy Rady.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

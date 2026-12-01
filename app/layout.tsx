@@ -1,25 +1,51 @@
-import type {Metadata} from 'next';
-import './globals.css'; // Global styles
+import type { Metadata } from 'next';
+import { Poppins } from 'next/font/google';
+import './globals.css';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { FirebaseProvider } from '@/components/providers/FirebaseProvider';
+import { AudioProvider } from '@/components/providers/AudioProvider';
+import { CartProvider } from '@/components/providers/CartProvider';
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['300', '400', '600', '700'],
+  variable: '--font-poppins',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'My Google AI Studio App',
-  description: 'An application built with Google AI Studio.',
+  title: 'DJ Eddy Rady — Official Portfolio',
+  description:
+    'Official music portfolio, Progressive House & Big Room discography, live tour calendar, promoter booking portal, photography gallery, member-only fan forum, and merchandise shop for DJ Eddy Rady.',
   openGraph: {
-    title: 'My Google AI Studio App',
-    description: 'An application built with Google AI Studio.',
+    title: 'DJ Eddy Rady — Official Portfolio',
+    description:
+      'Official music portfolio, Progressive House & Big Room discography, live tour calendar, promoter booking portal, photography gallery, member-only fan forum, and merchandise shop for DJ Eddy Rady.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'My Google AI Studio App',
-    description: 'An application built with Google AI Studio.',
+    title: 'DJ Eddy Rady — Official Portfolio',
+    description:
+      'Official music portfolio, Progressive House & Big Room discography, live tour calendar, promoter booking portal, photography gallery, member-only fan forum, and merchandise shop for DJ Eddy Rady.',
   },
 };
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body suppressHydrationWarning>{children}</body>
+    <html lang="en" className={`${poppins.variable} dark`}>
+      <body
+        suppressHydrationWarning
+        className="font-sans bg-[#050505] text-white antialiased selection:bg-white selection:text-[#050505]"
+      >
+        <ErrorBoundary>
+          <FirebaseProvider>
+            <AudioProvider>
+              <CartProvider>{children}</CartProvider>
+            </AudioProvider>
+          </FirebaseProvider>
+        </ErrorBoundary>
+      </body>
     </html>
   );
 }

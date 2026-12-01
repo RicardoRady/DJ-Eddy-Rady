@@ -1,0 +1,355 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Global Hardened Primitives ─────────────────────────────────────────
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedMember() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedMember() && (
+        request.auth.token.email == 'Rixx.rady@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidOptionalPhoto(data) {
+      return !('authorPhoto' in data) || (data.authorPhoto is string && data.authorPhoto.size() <= 500);
+    }
+
+    // ── Entity Validation Blueprints (Synchronized with firebase-blueprint.json) ──
+
+    function isValidForumPost(data) {
+      return data.keys().hasAll([
+          'authorId', 'authorName', 'channel', 'title', 'body',
+          'upvotesCount', 'repliesCount', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authorId', 'authorName', 'authorPhoto', 'channel', 'title', 'body',
+          'upvotesCount', 'repliesCount', 'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.authorId) &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+        isValidOptionalPhoto(data) &&
+        data.channel is string && data.channel in ['track-ids', 'tour-meetups', 'production', 'vip-drops'] &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 140 &&
+        data.body is string && data.body.size() >= 5 && data.body.size() <= 2000 &&
+        data.upvotesCount is int && data.upvotesCount >= 0 &&
+        data.repliesCount is int && data.repliesCount >= 0 &&
+        data.visibility == 'members' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidForumReply(data, postId) {
+      return data.keys().hasAll(['postId', 'authorId', 'authorName', 'body', 'visibility', 'createdAt']) &&
+        data.keys().hasOnly(['postId', 'authorId', 'authorName', 'authorPhoto', 'body', 'visibility', 'createdAt']) &&
+        isValidId(data.postId) && data.postId == postId &&
+        isValidId(data.authorId) && data.authorId == request.auth.uid &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
+        isValidOptionalPhoto(data) &&
+        data.body is string && data.body.size() >= 1 && data.body.size() <= 1000 &&
+        data.visibility == 'members' &&
+        data.createdAt == request.time;
+    }
+
+    function isValidForumUpvote(data, postId, voterId) {
+      return data.keys().hasAll(['userId', 'postId', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'postId', 'createdAt']) &&
+        isValidId(data.userId) && data.userId == request.auth.uid && data.userId == voterId &&
+        isValidId(data.postId) && data.postId == postId &&
+        data.createdAt == request.time;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['actorId', 'actorName', 'type', 'title', 'message', 'audience', 'createdAt']) &&
+        data.keys().hasOnly(['actorId', 'actorName', 'type', 'title', 'message', 'postId', 'audience', 'createdAt']) &&
+        isValidId(data.actorId) && data.actorId == request.auth.uid &&
+        data.actorName is string && data.actorName.size() >= 1 && data.actorName.size() <= 80 &&
+        data.type is string && data.type in ['new_post', 'new_reply', 'artist_drop'] &&
+        (data.type != 'artist_drop' || isAdmin()) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 280 &&
+        (!('postId' in data) || (data.postId is string && data.postId.size() <= 128)) &&
+        data.audience == 'members' &&
+        data.createdAt == request.time;
+    }
+
+    function isValidBookingInquiry(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'promoterName', 'organization', 'email',
+          'eventType', 'cityVenue', 'eventDate', 'capacity',
+          'budgetTier', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'referenceCode', 'promoterName', 'organization', 'email',
+          'eventType', 'cityVenue', 'eventDate', 'capacity',
+          'budgetTier', 'riderNotes', 'status', 'createdAt'
+        ]) &&
+        data.referenceCode is string && data.referenceCode.size() >= 4 && data.referenceCode.size() <= 32 &&
+        data.referenceCode.matches('^[A-Z0-9\\-]+$') &&
+        data.promoterName is string && data.promoterName.size() >= 2 && data.promoterName.size() <= 100 &&
+        data.organization is string && data.organization.size() >= 2 && data.organization.size() <= 120 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 160 &&
+        data.eventType is string && data.eventType in ['Festival Mainstage', 'Club Headline', 'Private / Brand Showcase', 'Residency'] &&
+        data.cityVenue is string && data.cityVenue.size() >= 2 && data.cityVenue.size() <= 160 &&
+        data.eventDate is string && data.eventDate.size() >= 8 && data.eventDate.size() <= 32 &&
+        data.capacity is string && data.capacity in ['Under 1,000', '1,000 - 5,000', '5,000 - 15,000', '15,000+ Mainstage'] &&
+        data.budgetTier is string && data.budgetTier in ['$10k - $25k', '$25k - $50k', '$50k - $100k', '$100k+'] &&
+        (!('riderNotes' in data) || (data.riderNotes is string && data.riderNotes.size() <= 1500)) &&
+        data.status is string && data.status in ['submitted', 'reviewed', 'confirmed', 'declined'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidMerchOrder(data) {
+      return data.keys().hasAll([
+          'orderNumber', 'userId', 'customerName', 'customerEmail',
+          'shippingAddress', 'itemSummary', 'itemCount', 'totalCents',
+          'paymentMode', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderNumber', 'userId', 'customerName', 'customerEmail',
+          'shippingAddress', 'itemSummary', 'itemCount', 'totalCents',
+          'paymentMode', 'status', 'createdAt'
+        ]) &&
+        data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 32 &&
+        data.orderNumber.matches('^[A-Z0-9\\-]+$') &&
+        isValidId(data.userId) &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100 &&
+        data.customerEmail is string && data.customerEmail.size() >= 5 && data.customerEmail.size() <= 160 &&
+        data.shippingAddress is string && data.shippingAddress.size() >= 5 && data.shippingAddress.size() <= 280 &&
+        data.itemSummary is string && data.itemSummary.size() >= 2 && data.itemSummary.size() <= 600 &&
+        data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 50 &&
+        data.totalCents is int && data.totalCents >= 100 && data.totalCents <= 5000000 &&
+        data.paymentMode is string && data.paymentMode in ['stripe', 'sandbox'] &&
+        data.status is string && data.status in ['confirmed', 'fulfilled'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTourReminder(data) {
+      return data.keys().hasAll(['userId', 'tourId', 'city', 'eventDate', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'tourId', 'city', 'eventDate', 'createdAt']) &&
+        isValidId(data.userId) && data.userId == request.auth.uid &&
+        data.tourId is string && data.tourId.size() >= 1 && data.tourId.size() <= 64 &&
+        data.tourId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 100 &&
+        data.eventDate is string && data.eventDate.size() >= 4 && data.eventDate.size() <= 32 &&
+        data.createdAt == request.time;
+    }
+
+    // ── Admins Collection (Read-Only Own Status) ───────────────────────────
+    match /admins/{adminId} {
+      allow get: if isVerifiedMember() && isValidId(adminId) && adminId == request.auth.uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // ── Member-Only Fan Forum Posts ────────────────────────────────────────
+    match /forum_posts/{postId} {
+      allow get: if isVerifiedMember() && isValidId(postId) && existing().visibility == 'members';
+      allow list: if isVerifiedMember() && existing().visibility == 'members';
+
+      allow create: if isVerifiedMember() &&
+        isValidId(postId) &&
+        isValidForumPost(incoming()) &&
+        incoming().authorId == request.auth.uid &&
+        incoming().upvotesCount == 0 &&
+        incoming().repliesCount == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedMember() &&
+        isValidId(postId) &&
+        isValidForumPost(incoming()) &&
+        incoming().authorId == existing().authorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Tier 1: Author or Admin editing post body/title
+          (
+            (existing().authorId == request.auth.uid || isAdmin()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'updatedAt'])
+          ) ||
+          // Tier 2 Action A: Atomic Upvote Increment
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['upvotesCount', 'updatedAt']) &&
+            incoming().upvotesCount == existing().upvotesCount + 1 &&
+            !exists(/databases/$(database)/documents/forum_posts/$(postId)/upvotes/$(request.auth.uid)) &&
+            existsAfter(/databases/$(database)/documents/forum_posts/$(postId)/upvotes/$(request.auth.uid))
+          ) ||
+          // Tier 2 Action B: Atomic Upvote Decrement
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['upvotesCount', 'updatedAt']) &&
+            incoming().upvotesCount == existing().upvotesCount - 1 &&
+            exists(/databases/$(database)/documents/forum_posts/$(postId)/upvotes/$(request.auth.uid)) &&
+            !existsAfter(/databases/$(database)/documents/forum_posts/$(postId)/upvotes/$(request.auth.uid))
+          ) ||
+          // Tier 2 Action C: Reply Counter Increment
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['repliesCount', 'updatedAt']) &&
+            incoming().repliesCount == existing().repliesCount + 1
+          )
+        );
+
+      allow delete: if isVerifiedMember() &&
+        isValidId(postId) &&
+        (existing().authorId == request.auth.uid || isAdmin());
+
+      // Replies Subcollection (Master Gate + Secure List)
+      match /replies/{replyId} {
+        allow get: if isVerifiedMember() &&
+          isValidId(postId) &&
+          isValidId(replyId) &&
+          existing().visibility == 'members' &&
+          exists(/databases/$(database)/documents/forum_posts/$(postId));
+
+        allow list: if isVerifiedMember() &&
+          existing().visibility == 'members' &&
+          existing().postId == postId;
+
+        allow create: if isVerifiedMember() &&
+          isValidId(postId) &&
+          isValidId(replyId) &&
+          isValidForumReply(incoming(), postId) &&
+          exists(/databases/$(database)/documents/forum_posts/$(postId));
+
+        allow update: if false;
+
+        allow delete: if isVerifiedMember() &&
+          isValidId(postId) &&
+          isValidId(replyId) &&
+          (existing().authorId == request.auth.uid || isAdmin());
+      }
+
+      // Upvotes Subcollection (Atomic Sync with Parent upvotesCount)
+      match /upvotes/{voterId} {
+        allow get: if isVerifiedMember() &&
+          isValidId(postId) &&
+          isValidId(voterId) &&
+          voterId == request.auth.uid;
+
+        allow list: if isVerifiedMember() &&
+          existing().userId == request.auth.uid;
+
+        allow create: if isVerifiedMember() &&
+          isValidId(postId) &&
+          isValidId(voterId) &&
+          isValidForumUpvote(incoming(), postId, voterId) &&
+          exists(/databases/$(database)/documents/forum_posts/$(postId)) &&
+          getAfter(/databases/$(database)/documents/forum_posts/$(postId)).data.upvotesCount ==
+            get(/databases/$(database)/documents/forum_posts/$(postId)).data.upvotesCount + 1;
+
+        allow update: if false;
+
+        allow delete: if isVerifiedMember() &&
+          isValidId(postId) &&
+          isValidId(voterId) &&
+          voterId == request.auth.uid &&
+          exists(/databases/$(database)/documents/forum_posts/$(postId)) &&
+          getAfter(/databases/$(database)/documents/forum_posts/$(postId)).data.upvotesCount ==
+            get(/databases/$(database)/documents/forum_posts/$(postId)).data.upvotesCount - 1;
+      }
+    }
+
+    // ── Real-Time Community Notifications ──────────────────────────────────
+    match /notifications/{notificationId} {
+      allow get: if isVerifiedMember() && isValidId(notificationId) && existing().audience == 'members';
+      allow list: if isVerifiedMember() && existing().audience == 'members';
+
+      allow create: if isVerifiedMember() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming());
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(notificationId);
+    }
+
+    // ── Event Promoter Booking Inquiries (Strict PII Isolation) ────────────
+    match /booking_inquiries/{inquiryId} {
+      allow get: if isAdmin() && isValidId(inquiryId);
+      allow list: if isAdmin();
+
+      // Authenticated or promoter web submission (write-only for non-admins)
+      allow create: if isValidId(inquiryId) &&
+        isValidBookingInquiry(incoming()) &&
+        incoming().status == 'submitted' &&
+        incoming().createdAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(inquiryId) &&
+        isValidBookingInquiry(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    // ── Merchandise Orders (Owner + Admin PII Isolation, Terminal Locking) ─
+    match /merch_orders/{orderId} {
+      allow get: if isVerifiedMember() &&
+        isValidId(orderId) &&
+        (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedMember() &&
+        (existing().userId == request.auth.uid || isAdmin());
+
+      allow create: if isValidId(orderId) &&
+        isValidMerchOrder(incoming()) &&
+        incoming().status == 'confirmed' &&
+        incoming().createdAt == request.time && (
+          (isVerifiedMember() && incoming().userId == request.auth.uid) ||
+          (!isSignedIn() && incoming().userId == 'guest')
+        );
+
+      allow update: if isAdmin() &&
+        isValidId(orderId) &&
+        isValidMerchOrder(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().totalCents == existing().totalCents &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // ── Personal Tour Date Reminders ───────────────────────────────────────
+    match /tour_reminders/{reminderId} {
+      allow get: if isVerifiedMember() &&
+        isValidId(reminderId) &&
+        existing().userId == request.auth.uid;
+
+      allow list: if isVerifiedMember() &&
+        existing().userId == request.auth.uid;
+
+      allow create: if isVerifiedMember() &&
+        isValidId(reminderId) &&
+        isValidTourReminder(incoming());
+
+      allow update: if false;
+
+      allow delete: if isVerifiedMember() &&
+        isValidId(reminderId) &&
+        existing().userId == request.auth.uid;
+    }
+  }
+}

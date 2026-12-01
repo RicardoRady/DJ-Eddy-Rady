@@ -1,0 +1,464 @@
+{
+  "entities": {
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "A discussion thread posted inside the member-only DJ Eddy Rady fan forum.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the thread author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the thread author."
+        },
+        "authorPhoto": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional avatar URL of the thread author."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["track-ids", "tour-meetups", "production", "vip-drops"],
+          "description": "Forum discussion channel."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140,
+          "description": "Thread headline."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Thread content."
+        },
+        "upvotesCount": {
+          "type": "integer",
+          "description": "Synchronized count of member upvotes."
+        },
+        "repliesCount": {
+          "type": "integer",
+          "description": "Synchronized count of replies."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["members"],
+          "description": "Access scope enforced by security rules."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the thread was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "channel",
+        "title",
+        "body",
+        "upvotesCount",
+        "repliesCount",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ForumReply": {
+      "title": "ForumReply",
+      "description": "A member reply attached to a forum thread.",
+      "type": "object",
+      "properties": {
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent forum post document ID."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the reply author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the reply author."
+        },
+        "authorPhoto": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional avatar URL of the reply author."
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Reply text body."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["members"],
+          "description": "Access scope enforced by security rules."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the reply was created."
+        }
+      },
+      "required": [
+        "postId",
+        "authorId",
+        "authorName",
+        "body",
+        "visibility",
+        "createdAt"
+      ]
+    },
+    "ForumUpvote": {
+      "title": "ForumUpvote",
+      "description": "Tracks an individual member upvote on a forum thread.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the member."
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent forum post ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the upvote was created."
+        }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "CommunityNotification": {
+      "title": "CommunityNotification",
+      "description": "Real-time notification event broadcast to authenticated fan forum members.",
+      "type": "object",
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user triggering the notification."
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the actor."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["new_post", "new_reply", "artist_drop"],
+          "description": "Notification category."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Notification headline."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "description": "Short notification body."
+        },
+        "postId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional related forum post ID."
+        },
+        "audience": {
+          "type": "string",
+          "enum": ["members"],
+          "description": "Target audience scope."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when notification fired."
+        }
+      },
+      "required": [
+        "actorId",
+        "actorName",
+        "type",
+        "title",
+        "message",
+        "audience",
+        "createdAt"
+      ]
+    },
+    "BookingInquiry": {
+      "title": "BookingInquiry",
+      "description": "Event promoter booking request submitted for DJ Eddy Rady.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Generated booking reference code."
+        },
+        "promoterName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the event promoter or talent buyer."
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Festival, club, or agency name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Promoter contact email."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["Festival Mainstage", "Club Headline", "Private / Brand Showcase", "Residency"],
+          "description": "Category of live event."
+        },
+        "cityVenue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "City, country, and venue name."
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 32,
+          "description": "Target event date."
+        },
+        "capacity": {
+          "type": "string",
+          "enum": ["Under 1,000", "1,000 - 5,000", "5,000 - 15,000", "15,000+ Mainstage"],
+          "description": "Expected audience capacity."
+        },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["$10k - $25k", "$25k - $50k", "$50k - $100k", "$100k+"],
+          "description": "Estimated talent fee tier."
+        },
+        "riderNotes": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Technical rider, production, and travel notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "reviewed", "confirmed", "declined"],
+          "description": "Inquiry workflow status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of inquiry submission."
+        }
+      },
+      "required": [
+        "referenceCode",
+        "promoterName",
+        "organization",
+        "email",
+        "eventType",
+        "cityVenue",
+        "eventDate",
+        "capacity",
+        "budgetTier",
+        "status",
+        "createdAt"
+      ]
+    },
+    "MerchOrder": {
+      "title": "MerchOrder",
+      "description": "Verified merchandise purchase receipt.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Human-readable order identifier."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Authenticated user UID or 'guest'."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Recipient full name."
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Order receipt email."
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 280,
+          "description": "Shipping address summary."
+        },
+        "itemSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600,
+          "description": "Formatted summary of purchased items."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total number of merchandise units."
+        },
+        "totalCents": {
+          "type": "integer",
+          "description": "Server-validated order total in USD cents."
+        },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["stripe", "sandbox"],
+          "description": "Payment processor mode."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "fulfilled"],
+          "description": "Order fulfillment status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of order confirmation."
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "shippingAddress",
+        "itemSummary",
+        "itemCount",
+        "totalCents",
+        "paymentMode",
+        "status",
+        "createdAt"
+      ]
+    },
+    "TourReminder": {
+      "title": "TourReminder",
+      "description": "Saved tour date reminder for an authenticated fan.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "tourId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Tour stop identifier."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "City of the tour show."
+        },
+        "eventDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "description": "Date of the tour show."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when reminder was saved."
+        }
+      },
+      "required": ["userId", "tourId", "city", "eventDate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/forum_posts/{postId}": {
+      "schema": { "$ref": "#/entities/ForumPost" },
+      "description": "Member-only fan forum discussion threads."
+    },
+    "/forum_posts/{postId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/ForumReply" },
+      "description": "Replies under a fan forum thread."
+    },
+    "/forum_posts/{postId}/upvotes/{voterId}": {
+      "schema": { "$ref": "#/entities/ForumUpvote" },
+      "description": "Individual member upvotes on a forum thread."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/CommunityNotification" },
+      "description": "Real-time community notifications for push and in-app alerts."
+    },
+    "/booking_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/BookingInquiry" },
+      "description": "Event promoter booking inquiries (write-only for public, admin-only reads)."
+    },
+    "/merch_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MerchOrder" },
+      "description": "Merchandise purchase receipts isolated by owner UID or admin."
+    },
+    "/tour_reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/TourReminder" },
+      "description": "Personal saved tour show reminders."
+    }
+  }
+}
