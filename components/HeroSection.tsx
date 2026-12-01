@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, ArrowRight, ChevronDown, Lock } from 'lucide-react';
+import eddyRadyHero from '@/src/assets/images/eddy_rady_hero.jpg';
 import galleryCrowd from '@/src/assets/images/gallery_crowd_laser_1796115763682.jpg';
 import albumHorizon from '@/src/assets/images/album_horizon_cover_1796115765172.jpg';
 import merchHoodie from '@/src/assets/images/merch_hoodie_editorial_1796115766815.jpg';
@@ -140,7 +141,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
             {/* Right Visually Driven Portrait Frame (Monochrome -> Color on Hover) */}
             <div className="group lg:col-span-7 relative min-h-[420px] sm:min-h-[520px] lg:min-h-[600px] overflow-hidden border border-[#27272A] bg-[#0F0F11]">
               <Image
-                src="/assets/aistudio/854415946_29714907738111410_4972977561879520154_n_03b5bfaf.jfif"
+                src={eddyRadyHero}
                 alt="DJ Eddy Rady performing behind the decks"
                 fill
                 priority
