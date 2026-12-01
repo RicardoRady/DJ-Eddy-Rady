@@ -67,7 +67,7 @@ export function Footer({
 
         <div className="pt-6 border-t border-[#18181B] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-light text-zinc-500">
           <p>© {new Date().getFullYear()} DJ Eddy Rady. All rights reserved.</p>
-          <p>Amsterdam · Worldwide Bookings</p>
+          <p>Made by R Studio</p>
         </div>
       </div>
     </footer>
