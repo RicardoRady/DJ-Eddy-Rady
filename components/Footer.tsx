@@ -36,6 +36,7 @@ export function Footer({
               alt="DJ Eddy Rady"
               width={150}
               height={38}
+              priority
               referrerPolicy="no-referrer"
               className="h-8 w-auto brightness-0 invert"
             />

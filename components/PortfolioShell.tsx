@@ -36,7 +36,7 @@ export function PortfolioShell() {
       <Navbar activePage={activePage} onNavigate={navigate} />
 
       <main className="flex-1 pt-[72px]">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activePage}
             initial={{ opacity: 0, y: 12 }}
