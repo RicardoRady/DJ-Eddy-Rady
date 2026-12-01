@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   title: 'DJ Eddy Rady — Official Portfolio',
   description:
     'Official music portfolio, Progressive House & Big Room discography, live tour calendar, promoter booking portal, photography gallery, member-only fan forum, and merchandise shop for DJ Eddy Rady.',
+  icons: {
+    icon: '/assets/aistudio/DJ_Eddy_Rady_Logo-02_b23bee1d.svg',
+    shortcut: '/assets/aistudio/DJ_Eddy_Rady_Logo-02_b23bee1d.svg',
+    apple: '/assets/aistudio/DJ_Eddy_Rady_Logo-02_b23bee1d.svg',
+  },
   openGraph: {
     title: 'DJ Eddy Rady — Official Portfolio',
     description:

@@ -3,10 +3,7 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { Play, Pause, ArrowDownRight } from 'lucide-react';
-import heroMainstage from '@/src/assets/images/hero_eddy_mainstage_1796115764444.jpg';
-import { DISCOGRAPHY } from '@/lib/catalog';
-import { useAudioPlayer } from '@/components/providers/AudioProvider';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 
 const CREDENTIALS = [
   { value: '42M+', label: 'Global Streams · 2024–2026' },
@@ -25,10 +22,6 @@ export function HeroSection() {
   const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.12]);
   const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
-
-  const { currentTrack, isPlaying, playTrack } = useAudioPlayer();
-  const flagshipTrack = DISCOGRAPHY[0];
-  const isFlagshipPlaying = isPlaying && currentTrack?.id === flagshipTrack.id;
 
   return (
     <section
@@ -74,8 +67,8 @@ export function HeroSection() {
                 className="text-base font-light text-zinc-400 leading-[1.7] max-w-lg"
               >
                 DJ Eddy Rady fuses euphoric progressive architecture with precision big-room energy.
-                Preview the new catalog in real time, explore global arena dates, and step inside
-                the member-only backstage community.
+                Explore global arena routing, browse live performance photography, or submit a
+                promoter booking inquiry.
               </motion.p>
             </div>
 
@@ -86,48 +79,43 @@ export function HeroSection() {
               className="space-y-6"
             >
               <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => playTrack(flagshipTrack)}
-                  className="inline-flex items-center gap-3 bg-white text-[#050505] px-6 py-3.5 text-xs font-bold tracking-wide hover:bg-zinc-200 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
-                >
-                  {isFlagshipPlaying ? (
-                    <Pause className="w-4 h-4 fill-current" />
-                  ) : (
-                    <Play className="w-4 h-4 fill-current" />
-                  )}
-                  {isFlagshipPlaying ? 'Pause Horizon Pulse' : 'Play Horizon Pulse'}
-                </button>
-
                 <a
                   href="#tour"
-                  className="inline-flex items-center gap-2 border border-[#27272A] bg-[#0F0F11] text-white px-6 py-3.5 text-xs font-semibold tracking-wide hover:border-white/50 hover:bg-[#16161A] transition-colors duration-150 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2.5 bg-white text-[#050505] px-6 py-3.5 text-xs font-bold tracking-wide hover:bg-zinc-200 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
                 >
                   2026–2027 Tour Dates
                   <ArrowDownRight className="w-4 h-4" />
                 </a>
+
+                <a
+                  href="#booking"
+                  className="inline-flex items-center gap-2 border border-[#27272A] bg-[#0F0F11] text-white px-6 py-3.5 text-xs font-semibold tracking-wide hover:border-white/50 hover:bg-[#16161A] transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  Promoter Bookings
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
               </div>
 
               <div className="pt-4 border-t border-[#27272A] flex items-center justify-between text-xs font-light text-zinc-500">
-                <span>Latest Single · Horizon Pulse (ER-042)</span>
-                <span className="tabular-nums text-zinc-300">128 BPM · F#m</span>
+                <span>Next Release · Horizon Pulse (ER-042)</span>
+                <span className="text-zinc-300">Coming Soon</span>
               </div>
             </motion.div>
           </motion.div>
 
           {/* Right Parallax Photographic Visual Frame */}
-          <div className="lg:col-span-7 relative min-h-[380px] sm:min-h-[480px] lg:min-h-[560px] overflow-hidden border border-[#27272A] bg-[#0F0F11]">
+          <div className="group lg:col-span-7 relative min-h-[420px] sm:min-h-[500px] lg:min-h-[580px] overflow-hidden border border-[#27272A] bg-[#0F0F11]">
             <motion.div
               style={{ y: imageY, scale: imageScale }}
               className="absolute inset-0 w-full h-full"
             >
               <Image
-                src={heroMainstage}
-                alt="DJ Eddy Rady performing on a festival mainstage framed by vertical monochrome light beams"
+                src="/assets/aistudio/854415946_29714907738111410_4972977561879520154_n_03b5bfaf.jfif"
+                alt="DJ Eddy Rady performing behind the decks"
                 fill
                 priority
                 referrerPolicy="no-referrer"
-                className="object-cover object-center grayscale contrast-110"
+                className="object-cover object-[50%_15%] grayscale contrast-110 transition-[filter] duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100"
                 sizes="(max-width: 1024px) 100vw, 58vw"
               />
             </motion.div>
@@ -194,7 +182,7 @@ export function HeroSection() {
               <span aria-hidden="true">·</span>
               <span>BIG ROOM ANTHEMS</span>
               <span aria-hidden="true">·</span>
-              <span>HORIZON PULSE 2026</span>
+              <span>NEW MUSIC COMING SOON</span>
               <span aria-hidden="true">·</span>
               <span>AMSTERDAM · LONDON · TOKYO · MIAMI</span>
               <span aria-hidden="true">·</span>

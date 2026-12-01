@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { label: 'Tour', href: '#tour' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Merch', href: '#merch' },
-  { label: 'Forum', href: '#forum' },
 ];
 
 export function Navbar() {
@@ -34,7 +33,7 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-[1380px] mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element Official DJ Eddy Rady Wordmark */}
+        {/* Zone 1: Single-element Official DJ Eddy Rady Landscape Logo 01 */}
         <a
           href="#top"
           aria-label="DJ Eddy Rady Home"
@@ -43,11 +42,11 @@ export function Navbar() {
           <Image
             src="/assets/aistudio/DJ_Eddy_Rady_Logo-01_daecdc41.svg"
             alt="DJ Eddy Rady"
-            width={154}
-            height={39}
+            width={160}
+            height={40}
             priority
             referrerPolicy="no-referrer"
-            className="h-8 w-auto brightness-0 invert select-none"
+            className="h-8 sm:h-9 w-auto brightness-0 invert select-none"
           />
         </a>
 

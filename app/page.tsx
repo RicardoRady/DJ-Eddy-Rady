@@ -4,11 +4,9 @@ import { DiscographySection } from '@/components/DiscographySection';
 import { TourAndBookingSection } from '@/components/TourAndBookingSection';
 import { GallerySection } from '@/components/GallerySection';
 import { MerchShopSection } from '@/components/MerchShopSection';
-import { FanForumSection } from '@/components/FanForumSection';
 import { Footer } from '@/components/Footer';
-import { CartDrawer } from '@/components/CartDrawer';
-import { PersistentAudioPlayer } from '@/components/PersistentAudioPlayer';
 import { LiveToast } from '@/components/LiveToast';
+import { FloatingMonogramBadge } from '@/components/FloatingMonogramBadge';
 
 export default function HomePage() {
   return (
@@ -20,11 +18,9 @@ export default function HomePage() {
         <TourAndBookingSection />
         <GallerySection />
         <MerchShopSection />
-        <FanForumSection />
       </main>
       <Footer />
-      <CartDrawer />
-      <PersistentAudioPlayer />
+      <FloatingMonogramBadge />
       <LiveToast />
     </div>
   );

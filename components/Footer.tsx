@@ -2,17 +2,10 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { useAudioPlayer } from '@/components/providers/AudioProvider';
 
 export function Footer() {
-  const { currentTrack } = useAudioPlayer();
-
   return (
-    <footer
-      className={`border-t border-[#27272A] bg-[#050505] pt-16 ${
-        currentTrack ? 'pb-28' : 'pb-14'
-      }`}
-    >
+    <footer className="border-t border-[#27272A] bg-[#050505] pt-16 pb-14">
       <div className="max-w-[1380px] mx-auto px-6 lg:px-10 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div className="space-y-4">
@@ -25,8 +18,8 @@ export function Footer() {
               className="h-9 w-auto brightness-0 invert"
             />
             <p className="text-xs font-light text-zinc-400 max-w-sm leading-relaxed">
-              Progressive House &amp; Big Room artist portfolio, worldwide tour routing, official
-              monochrome capsule, and member backstage community.
+              Progressive House &amp; Big Room artist portfolio, worldwide tour routing, promoter
+              bookings, and live performance archive.
             </p>
           </div>
 
@@ -35,7 +28,7 @@ export function Footer() {
             className="flex flex-wrap items-center gap-6 text-xs font-light text-zinc-400"
           >
             <a href="#music" className="hover:text-white transition-colors">
-              Discography
+              Music
             </a>
             <a href="#tour" className="hover:text-white transition-colors">
               Tour Calendar
@@ -47,10 +40,7 @@ export function Footer() {
               Live Gallery
             </a>
             <a href="#merch" className="hover:text-white transition-colors">
-              Merch Shop
-            </a>
-            <a href="#forum" className="hover:text-white transition-colors">
-              Fan Forum
+              Merch
             </a>
           </nav>
         </div>
