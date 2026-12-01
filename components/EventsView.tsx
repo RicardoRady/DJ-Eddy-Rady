@@ -101,12 +101,12 @@ export function EventsView({ onBookDate }: EventsViewProps) {
   };
 
   return (
-    <section className="py-12 lg:py-20 bg-[#050505]">
-      <div className="max-w-[1380px] mx-auto px-6 lg:px-10 space-y-12">
-        {/* Clean Minimal Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <p className="text-xs font-light tracking-widest text-zinc-500">
+    <section className="py-14 lg:py-24 bg-[#050505]">
+      <div className="max-w-[1380px] mx-auto px-6 lg:px-10 space-y-10">
+        {/* Clean Editorial Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="space-y-2.5">
+            <p className="text-xs font-light tracking-widest text-zinc-400">
               World Tour · 2026–2027
             </p>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white">
@@ -114,49 +114,53 @@ export function EventsView({ onBookDate }: EventsViewProps) {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by region">
-              {REGIONS.map((region) => {
-                const active = selectedRegion === region;
-                return (
-                  <button
-                    key={region}
-                    type="button"
-                    onClick={() => setSelectedRegion(region)}
-                    className={`px-3.5 py-2 text-xs transition-colors whitespace-nowrap shrink-0 border cursor-pointer ${
-                      active
-                        ? 'bg-white text-[#050505] border-white font-bold'
-                        : 'bg-[#0F0F11] text-zinc-400 border-[#27272A] font-light hover:text-white hover:border-zinc-500'
-                    }`}
-                  >
-                    {region}
-                  </button>
-                );
-              })}
-            </div>
+          <button
+            type="button"
+            onClick={() => onBookDate()}
+            className="w-fit inline-flex items-center gap-2 bg-white text-[#050505] px-6 py-3 text-xs font-bold tracking-wide hover:bg-zinc-200 transition-[background-color,transform] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+          >
+            Book a Date
+            <ArrowUpRight className="w-4 h-4" />
+          </button>
+        </div>
 
-            <button
-              type="button"
-              onClick={() => onBookDate()}
-              className="inline-flex items-center gap-1.5 bg-white text-[#050505] px-5 py-2 text-xs font-bold tracking-wide hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Book a Date
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+        {/* Dedicated Region Filter Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by region">
+            {REGIONS.map((region) => {
+              const active = selectedRegion === region;
+              return (
+                <button
+                  key={region}
+                  type="button"
+                  onClick={() => setSelectedRegion(region)}
+                  className={`px-3.5 py-2 text-xs transition-colors whitespace-nowrap shrink-0 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                    active
+                      ? 'bg-white text-[#050505] border-white font-bold'
+                      : 'bg-[#0F0F11] text-zinc-400 border-[#27272A] font-light hover:text-white hover:border-zinc-500'
+                  }`}
+                >
+                  {region}
+                </button>
+              );
+            })}
           </div>
+
+          <p className="text-xs font-light text-zinc-500 tabular-nums">
+            {filteredDates.length} {filteredDates.length === 1 ? 'Show' : 'Shows'}
+          </p>
         </div>
 
         {/* Staggered Tour Schedule Rows */}
         <motion.div
           key={selectedRegion}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          animate="visible"
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.06 } },
           }}
-          className="border-t border-[#27272A] divide-y divide-[#27272A]"
+          className="border-t border-b border-[#27272A] divide-y divide-[#27272A]"
         >
           {filteredDates.map((tour) => {
             const isReminded = Boolean(savedReminders[tour.id]);
@@ -166,14 +170,14 @@ export function EventsView({ onBookDate }: EventsViewProps) {
               <motion.div
                 key={tour.id}
                 variants={{
-                  hidden: { opacity: 0, y: 16 },
+                  hidden: { opacity: 0, y: 14 },
                   visible: {
                     opacity: 1,
                     y: 0,
-                    transition: { duration: 0.4, ease: EASE_OUT },
+                    transition: { duration: 0.38, ease: EASE_OUT },
                   },
                 }}
-                className="py-6 px-3 sm:px-4 hover:bg-[#0C0C0F] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
+                className="group py-6 px-3 sm:px-5 hover:bg-[#0D0D10] transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
               >
                 <div className="md:col-span-2 flex items-baseline gap-2.5 tabular-nums">
                   <span className="text-2xl sm:text-3xl font-bold text-white">{tour.day}</span>
@@ -188,7 +192,7 @@ export function EventsView({ onBookDate }: EventsViewProps) {
                     <span className="text-zinc-600 font-light">/</span>
                     <span className="text-zinc-400 font-light text-sm">{tour.country}</span>
                   </div>
-                  <p className="text-xs font-light text-zinc-500">
+                  <p className="text-xs font-light text-zinc-400">
                     {tour.venue} · {tour.capacity} Cap
                   </p>
                 </div>
@@ -207,12 +211,12 @@ export function EventsView({ onBookDate }: EventsViewProps) {
                   </span>
                 </div>
 
-                <div className="md:col-span-3 flex items-center md:justify-end gap-3">
+                <div className="md:col-span-3 flex items-center md:justify-end gap-4">
                   <button
                     type="button"
                     disabled={isBusy}
                     onClick={() => handleToggleReminder(tour)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       isReminded
                         ? 'bg-white text-[#050505] border-white font-bold'
                         : 'bg-[#0F0F11] text-zinc-200 border-[#27272A] font-light hover:border-white'

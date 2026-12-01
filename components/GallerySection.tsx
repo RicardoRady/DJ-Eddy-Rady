@@ -41,7 +41,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Crowd',
     exif: 'Leica M11 · 28mm f/2 · ISO 1600',
     image: galleryCrowd,
-    spanClass: 'md:col-span-2 md:row-span-2 min-h-[360px] md:min-h-[540px]',
+    spanClass: 'md:col-span-2 md:row-span-2 aspect-[4/3] md:aspect-auto md:min-h-[540px]',
   },
   {
     id: 'backstage-walkout',
@@ -51,7 +51,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Backstage',
     exif: 'Leica Q3 · 28mm f/1.7 · ISO 3200',
     image: galleryTunnel,
-    spanClass: 'md:col-span-1 md:row-span-2 min-h-[360px] md:min-h-[540px]',
+    spanClass: 'md:col-span-1 md:row-span-2 aspect-[4/5] md:aspect-auto md:min-h-[540px]',
   },
   {
     id: 'studio-analog-desk',
@@ -61,7 +61,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Studio',
     exif: 'Sony A7R V · 35mm f/1.4 · ISO 800',
     image: galleryStudio,
-    spanClass: 'md:col-span-1 min-h-[280px]',
+    spanClass: 'md:col-span-1 aspect-[4/3]',
   },
   {
     id: 'mainstage-beams',
@@ -71,7 +71,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Mainstage',
     exif: 'Leica SL3 · 50mm f/1.4 · ISO 2000',
     image: heroMainstage,
-    spanClass: 'md:col-span-1 min-h-[280px]',
+    spanClass: 'md:col-span-1 aspect-[4/3]',
     objectPosition: 'object-right',
   },
   {
@@ -82,7 +82,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Mainstage',
     exif: 'Hasselblad X2D · 55mm f/2.5 · ISO 400',
     image: albumHorizon,
-    spanClass: 'md:col-span-1 min-h-[280px]',
+    spanClass: 'md:col-span-1 aspect-[4/3]',
   },
 ];
 
@@ -119,11 +119,11 @@ export function GallerySection() {
   const activePhoto = lightboxIndex !== null ? visiblePhotos[lightboxIndex] ?? null : null;
 
   return (
-    <section className="py-12 lg:py-20 bg-[#050505]">
+    <section className="py-14 lg:py-24 bg-[#050505]">
       <div className="max-w-[1380px] mx-auto px-6 lg:px-10 space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <p className="text-xs font-light tracking-widest text-zinc-500">
+          <div className="space-y-2.5">
+            <p className="text-xs font-light tracking-widest text-zinc-400">
               Visual Archive · Live &amp; Studio
             </p>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white">
@@ -142,7 +142,7 @@ export function GallerySection() {
                     setActiveCategory(cat);
                     setLightboxIndex(null);
                   }}
-                  className={`px-3.5 py-2 text-xs transition-colors whitespace-nowrap shrink-0 border cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs transition-colors whitespace-nowrap shrink-0 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                     active
                       ? 'bg-white text-[#050505] border-white font-bold'
                       : 'bg-[#0F0F11] text-zinc-400 border-[#27272A] font-light hover:text-white hover:border-zinc-500'
@@ -159,13 +159,12 @@ export function GallerySection() {
         <motion.div
           key={activeCategory}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          animate="visible"
           variants={{
             hidden: {},
             visible: { transition: { staggerChildren: 0.08 } },
           }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-5"
+          className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
           {visiblePhotos.map((photo, idx) => (
             <motion.button
@@ -173,28 +172,29 @@ export function GallerySection() {
               type="button"
               onClick={() => setLightboxIndex(idx)}
               variants={{
-                hidden: { opacity: 0, y: 20 },
+                hidden: { opacity: 0, y: 18 },
                 visible: {
                   opacity: 1,
                   y: 0,
-                  transition: { duration: 0.45, ease: EASE_OUT },
+                  transition: { duration: 0.42, ease: EASE_OUT },
                 },
               }}
-              className={`group relative text-left overflow-hidden border border-[#27272A] bg-[#0F0F11] transition-transform duration-300 ease-out hover:-translate-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                activeCategory === 'All' ? photo.spanClass : 'md:col-span-1 min-h-[340px]'
+              className={`group relative text-left overflow-hidden border border-[#27272A] hover:border-zinc-400 bg-[#0F0F11] transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                activeCategory === 'All' ? photo.spanClass : 'md:col-span-1 aspect-[4/3]'
               }`}
             >
               <Image
                 src={photo.image}
                 alt={`${photo.title} — ${photo.venue}`}
                 fill
+                priority={idx === 0}
                 referrerPolicy="no-referrer"
-                className={`object-cover grayscale contrast-110 transition-transform duration-500 ease-out group-hover:scale-[1.04] ${
+                className={`object-cover grayscale contrast-110 transition-transform duration-500 ease-out group-hover:scale-[1.03] ${
                   photo.objectPosition ?? 'object-center'
                 }`}
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-[#050505]/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/92 via-[#050505]/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
 
               <div className="absolute top-4 right-4 w-9 h-9 bg-[#050505]/75 border border-[#27272A] flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                 <Maximize2 className="w-4 h-4" />
@@ -207,7 +207,7 @@ export function GallerySection() {
                 <h2 className="text-base sm:text-lg font-bold tracking-tight text-white">
                   {photo.title}
                 </h2>
-                <p className="text-xs font-light text-zinc-400">{photo.venue}</p>
+                <p className="text-xs font-light text-zinc-300/80">{photo.venue}</p>
               </div>
             </motion.button>
           ))}
@@ -222,6 +222,7 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
+            onClick={() => setLightboxIndex(null)}
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.title}
@@ -248,7 +249,10 @@ export function GallerySection() {
               </button>
             </div>
 
-            <div className="relative flex-1 my-6 flex items-center justify-center min-h-0">
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex-1 my-6 flex items-center justify-center min-h-0"
+            >
               <button
                 type="button"
                 onClick={() =>

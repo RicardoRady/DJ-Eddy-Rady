@@ -167,26 +167,25 @@ export function BookingView({
   };
 
   return (
-    <section className="py-12 lg:py-20 bg-[#050505]">
+    <section className="py-14 lg:py-24 bg-[#050505]">
       <div className="max-w-[1380px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Minimal Header & Expandable Accordions */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-3">
-              <p className="text-xs font-light tracking-widest text-zinc-500">
+          <div className="lg:col-span-5 space-y-10">
+            <div className="space-y-4">
+              <p className="text-xs font-light tracking-widest text-zinc-400">
                 Global Bookings · Amsterdam Desk
               </p>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-white [text-wrap:balance]">
                 Book DJ Eddy Rady.
               </h1>
-              <p className="text-sm font-light text-zinc-400 leading-relaxed max-w-sm">
-                Festivals, headline club shows, and brand showcases. Direct management reply within
-                24 hours.
+              <p className="text-sm font-light text-zinc-300/90 leading-relaxed max-w-sm">
+                Festivals, headline club shows, and brand showcases. Direct reply within 24 hours.
               </p>
             </div>
 
             {/* Expandable Secondary Specs & FAQs */}
-            <div className="border-t border-[#27272A] divide-y divide-[#27272A]">
+            <div className="border-t border-b border-[#27272A] divide-y divide-[#27272A]">
               {ACCORDION_ITEMS.map((item) => {
                 const isOpen = openAccordion === item.id;
                 return (
@@ -195,7 +194,7 @@ export function BookingView({
                       type="button"
                       onClick={() => setOpenAccordion(isOpen ? null : item.id)}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between text-xs font-semibold text-zinc-200 hover:text-white transition-colors py-1 cursor-pointer"
+                      className="w-full flex items-center justify-between text-xs font-semibold text-zinc-200 hover:text-white transition-colors py-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <span>{item.title}</span>
                       <ChevronDown
@@ -217,7 +216,7 @@ export function BookingView({
                           <div className="pt-4 space-y-2.5 text-xs font-light">
                             {item.rows.map((row) => (
                               <div key={row.label} className="flex justify-between gap-4">
-                                <span className="text-zinc-500">{row.label}</span>
+                                <span className="text-zinc-400">{row.label}</span>
                                 <span className="text-zinc-200 text-right">{row.value}</span>
                               </div>
                             ))}
@@ -233,10 +232,9 @@ export function BookingView({
 
           {/* Right Promoter Inquiry Form */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: EASE_OUT }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: EASE_OUT }}
             className="lg:col-span-7 border border-[#27272A] bg-[#0F0F11] p-6 sm:p-10"
           >
             {confirmation ? (

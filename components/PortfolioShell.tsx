@@ -8,6 +8,7 @@ import { EventsView } from '@/components/EventsView';
 import { GallerySection } from '@/components/GallerySection';
 import { BookingView, type BookingPrefill } from '@/components/BookingView';
 import { ComingSoonModal, type LockedCategory } from '@/components/ComingSoonModal';
+import { SplashLoader } from '@/components/SplashLoader';
 import { Footer } from '@/components/Footer';
 import { FloatingMonogramBadge } from '@/components/FloatingMonogramBadge';
 import { LiveToast } from '@/components/LiveToast';
@@ -27,12 +28,13 @@ export function PortfolioShell() {
     }
     setActivePage(page);
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
 
   return (
     <div className="min-h-screen bg-[#050505] text-white flex flex-col overflow-x-clip">
+      <SplashLoader />
       <Navbar activePage={activePage} onNavigate={navigate} />
 
       <main className="flex-1 pt-[72px]">

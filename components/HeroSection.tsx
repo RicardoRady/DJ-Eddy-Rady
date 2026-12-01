@@ -58,56 +58,47 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
   return (
     <div className="bg-[#050505]">
       {/* Primary Editorial Hero */}
-      <section className="py-10 lg:py-16">
-        <div className="max-w-[1380px] mx-auto px-6 lg:px-10 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <section className="py-12 lg:py-20">
+        <div className="max-w-[1380px] mx-auto px-6 lg:px-10 space-y-14 lg:space-y-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             {/* Left Minimal Display Column */}
             <div className="lg:col-span-5 flex flex-col justify-between py-2 lg:py-6 space-y-10">
-              <div className="space-y-5">
+              <div className="space-y-6">
                 <p className="text-xs font-light tracking-widest text-zinc-400">
                   Amsterdam · Progressive House · Big Room
                 </p>
 
-                <h1 className="text-[clamp(2.5rem,4.8vw,4.35rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white [text-wrap:balance]">
+                <h1 className="text-[clamp(2.65rem,5vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white [text-wrap:balance]">
                   Sound built for the mainstage.
                 </h1>
 
-                <p className="text-base font-light text-zinc-400 leading-relaxed max-w-md">
-                  Euphoric progressive melodies engineered for arena scale. 2026–2027 World Tour
-                  routing now open.
+                <p className="text-base font-light text-zinc-300/90 leading-relaxed max-w-md">
+                  Widescreen progressive anthems engineered for arena scale. 2026–2027 World Tour
+                  bookings now open.
                 </p>
               </div>
 
-              <div className="space-y-6">
-                <div className="flex flex-wrap items-center gap-6">
+              <div className="space-y-8">
+                <div>
                   <button
                     type="button"
                     onClick={() => onNavigate('booking')}
-                    className="inline-flex items-center gap-2 bg-white text-[#050505] px-7 py-3.5 text-xs font-bold tracking-wide hover:bg-zinc-200 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+                    className="inline-flex items-center gap-2 bg-white text-[#050505] px-8 py-4 text-xs font-bold tracking-wide hover:bg-zinc-200 transition-[background-color,transform] duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
                   >
                     Book Now
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('events')}
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer group"
-                  >
-                    View Tour Dates
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-1" />
-                  </button>
                 </div>
 
                 {/* Expandable Artist Bio Accordion */}
-                <div className="pt-4 border-t border-[#27272A]">
+                <div className="pt-5 border-t border-[#27272A]">
                   <button
                     type="button"
                     onClick={() => setBioOpen((prev) => !prev)}
                     aria-expanded={bioOpen}
-                    className="w-full flex items-center justify-between text-xs font-light text-zinc-400 hover:text-white transition-colors py-1 cursor-pointer"
+                    className="w-full flex items-center justify-between text-xs font-light text-zinc-400 hover:text-white transition-colors py-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
-                    <span>Artist Profile &amp; Press Bio</span>
+                    <span>Artist Bio &amp; Profile</span>
                     <ChevronDown
                       className={`w-4 h-4 transition-transform duration-200 ${
                         bioOpen ? 'rotate-180 text-white' : ''
@@ -126,10 +117,8 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
                       >
                         <p className="pt-3 text-xs font-light text-zinc-400 leading-relaxed">
                           DJ Eddy Rady pairs widescreen Progressive House harmonies with peak-hour
-                          Big Room momentum. From headline warehouse takeovers in London and
-                          Amsterdam to international festival stages across Europe, Asia, and North
-                          America, every set is built around live timecode visuals and custom studio
-                          edits.
+                          Big Room momentum across headline arenas and international festival stages
+                          in Europe, Asia, and North America.
                         </p>
                       </motion.div>
                     )}
@@ -139,7 +128,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
             </div>
 
             {/* Right Visually Driven Portrait Frame (Monochrome -> Color on Hover) */}
-            <div className="group lg:col-span-7 relative min-h-[420px] sm:min-h-[520px] lg:min-h-[600px] overflow-hidden border border-[#27272A] bg-[#0F0F11]">
+            <div className="group lg:col-span-7 relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[600px] overflow-hidden border border-[#27272A] hover:border-zinc-500 bg-[#0F0F11] transition-colors duration-300">
               <Image
                 src={eddyRadyHero}
                 alt="DJ Eddy Rady performing behind the decks"
@@ -165,15 +154,12 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
               </div>
 
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
-                <div>
+                <div className="space-y-0.5">
                   <p className="text-[11px] font-light text-zinc-400">DJ Eddy Rady</p>
                   <p className="text-base sm:text-lg font-bold tracking-tight text-white">
                     Horizon World Tour 2026–2027
                   </p>
                 </div>
-                <span className="text-[11px] font-light text-zinc-400 hidden sm:inline">
-                  Hover for color
-                </span>
               </div>
             </div>
           </div>
@@ -189,7 +175,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
             {METRICS.map((item, idx) => (
               <div
                 key={item.label}
-                className={`py-6 px-4 sm:px-6 ${
+                className={`py-7 px-4 sm:px-6 ${
                   idx > 0 ? 'lg:border-l border-[#27272A]' : ''
                 } ${idx % 2 === 1 ? 'border-l border-[#27272A]' : ''} ${
                   idx >= 2 ? 'border-t lg:border-t-0 border-[#27272A]' : ''
@@ -198,7 +184,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
                 <div className="text-2xl sm:text-3xl font-bold tracking-tight text-white tabular-nums">
                   {item.value}
                 </div>
-                <div className="mt-1 text-xs font-light text-zinc-500">{item.label}</div>
+                <div className="mt-1.5 text-xs font-light text-zinc-400">{item.label}</div>
               </div>
             ))}
           </motion.div>
@@ -210,15 +196,15 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
         <div className="max-w-[1380px] mx-auto px-6 lg:px-10 space-y-8">
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-              Explore
+              Highlights
             </h2>
             <button
               type="button"
               onClick={() => onNavigate('gallery')}
-              className="inline-flex items-center gap-1.5 text-xs font-light text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-1.5 text-xs font-light text-zinc-400 hover:text-white transition-colors cursor-pointer"
             >
-              Full Photo Archive
-              <ArrowRight className="w-3.5 h-3.5" />
+              Gallery Archive
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
             </button>
           </div>
 
@@ -245,7 +231,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
                     transition: { duration: 0.45, ease: EASE_OUT },
                   },
                 }}
-                className="group relative aspect-[4/3] overflow-hidden border border-[#27272A] bg-[#0F0F11] text-left transition-transform duration-300 ease-out hover:-translate-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="group relative aspect-[4/3] overflow-hidden border border-[#27272A] hover:border-zinc-400 bg-[#0F0F11] text-left transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <Image
                   src={tile.image}
@@ -268,7 +254,7 @@ export function HeroSection({ onNavigate }: { onNavigate: (page: PageId) => void
                 <div className="absolute bottom-5 left-5 right-5 space-y-1">
                   <p className="text-[11px] font-light text-zinc-400">{tile.kicker}</p>
                   <h3 className="text-lg font-bold tracking-tight text-white">{tile.title}</h3>
-                  <p className="text-xs font-light text-zinc-400">{tile.meta}</p>
+                  <p className="text-xs font-light text-zinc-300/80">{tile.meta}</p>
                 </div>
               </motion.button>
             ))}
